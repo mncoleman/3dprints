@@ -1,0 +1,15 @@
+[Unit]
+Description=Card plotter bridge (job server -> Bambu A1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/card-plotter/bridge
+EnvironmentFile=/home/pi/card-plotter/card-plotter.env
+ExecStart=/home/pi/card-plotter/bridge/.venv/bin/python -m cardbridge run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

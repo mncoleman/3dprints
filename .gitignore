@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+*.env
+!*.env.example
+guard/preview*.png
+
+web/node_modules
+web/dist
+.DS_Store
+**/superseded/
+A1+Plotter+Module/
+Modular System For A1, P1, & X1 Series./
+plotter_stls/
+dovito-hub-icon.png
+pen-holder/result.json
+pen-holder/preview/assembly_*.png
