@@ -20,7 +20,7 @@ The workflow at `.github/workflows/pages.yml` (repository root) builds `web/` an
 1. In the repository on GitHub: Settings, Pages, Build and deployment, Source: GitHub Actions.
 2. Push to `main`.
 
-This repository's copy is served at https://3dprints.mncoleman.com (`web/public/CNAME`, `VITE_BASE=/`). In your fork, either put your own domain in `web/public/CNAME` and point a CNAME DNS record at `<user>.github.io`, or delete `web/public/CNAME` and set `VITE_BASE` in the workflow to `/<repo>/` to use `https://<user>.github.io/<repo>/`.
+This repository's copy is built by the site workflow (`.github/workflows/pages.yml` at the repository root) with `VITE_BASE=/card-plotter/editor/` and served at https://3dprints.mncoleman.com/card-plotter/editor/. In a fork, set `VITE_BASE` to wherever you serve it.
 
 ## First time: calibrate
 

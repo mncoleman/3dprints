@@ -35,7 +35,12 @@ function saveFile(name: string, bytes: Uint8Array | string, type: string) {
 }
 
 export function App() {
-  const [tab, setTab] = useState<"editor" | "calibration">("editor");
+  const [tab, setTabState] = useState<"editor" | "calibration">(() =>
+    typeof location !== "undefined" && location.hash === "#calibration" ? "calibration" : "editor");
+  const setTab = (t: "editor" | "calibration") => {
+    setTabState(t);
+    history.replaceState(null, "", t === "calibration" ? "#calibration" : location.pathname + location.search);
+  };
   const [status, setStatus] = useState<Status>(null);
   const [settingsIn, setSettingsIn] = useState<CardSettings>(loadSettings);
   const [designs, setDesigns] = useState<Design[]>(loadDesigns);
@@ -196,6 +201,7 @@ export function App() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 p-4">
       <header className="flex flex-wrap items-center gap-3">
+        <a href="../" className="text-sm text-muted-foreground underline-offset-4 hover:underline">Back to project</a>
         <h1 className="text-lg font-semibold">Index card plotter</h1>
         <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
           <TabsList aria-label="Page">

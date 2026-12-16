@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Index card plotter | 3D prints</title>
+<meta name="description" content="Write on 3x5 index cards with a real pen on a Bambu Lab A1.">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="hero">
+    <img src="/card-plotter/hero.png" alt="3D model of the pen holder that mounts on a Bambu Lab A1 print head" width="1200" height="900">
+    <div>
+      <p class="eyebrow"><a href="/" style="text-decoration:none;color:inherit">Catalog</a> / Index card plotter</p>
+      <h1>Index card plotter</h1>
+      <p class="lead">Write on 3x5 index cards with a real pen on a Bambu Lab A1. Type a card in your browser and the printer draws it in single-stroke fonts, on one or both sides.</p>
+      <div class="tags"><span class="badge">Free</span><span class="tag">Bambu A1</span><span class="tag">Pen plotter</span><span class="tag">Card editor</span></div>
+      <div class="row">
+        <a class="btn primary" href="/card-plotter/editor/">Open card editor</a>
+        <a class="btn" href="/card-plotter/assembly/">Prints and assembly</a>
+        <a class="btn" href="https://github.com/mncoleman/3dprints/tree/main/card-plotter">GitHub</a>
+      </div>
+    </div>
+  </div>
+<nav class="subnav" aria-label="Project sections">
+  <a href="/card-plotter/" aria-current="page">Overview</a>
+  <a href="/card-plotter/assembly/">Prints and assembly</a>
+  <a href="/card-plotter/editor/">Card editor</a>
+  <a href="/card-plotter/calibration/">Calibration</a>
+</nav>
+  <section class="block">
+    <h2>What is here</h2>
+    <div class="cols">
+      <div class="panel"><h3><a href="/card-plotter/assembly/">Prints and assembly</a></h3><p>A 3D step-by-step assembly guide, the sliced print files, the collet table and the magnetic card holder.</p></div>
+      <div class="panel"><h3><a href="/card-plotter/editor/">Card editor</a></h3><p>Write a card, pick a pen font and download a file the printer can run. It runs in your browser and nothing is uploaded.</p></div>
+      <div class="panel"><h3><a href="/card-plotter/calibration/">Calibration</a></h3><p>Print a calibration card, measure four gaps with a ruler and centre the writing on the card.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What you need</h2>
+    <ul class="plain">
+      <li>A Bambu Lab A1 (256 x 256 mm bed, textured or smooth PEI plate).</li>
+      <li>The <strong>Cap</strong> from the <a href="https://makerworld.com/en/models/2433877">A1 Plotter Module</a> on MakerWorld, made by its original creator. It clips onto the print head. It is not included here, so download it from MakerWorld.</li>
+      <li>The pen holder (tube, spring carrier, coupler, a collet for your pen size and the nut) and the card holder with its clips. Both are on the <a href="/card-plotter/assembly/">prints and assembly page</a>.</li>
+      <li>22 magnets, 6 x 2 mm, for the card holder and clips.</li>
+      <li>A pen. Most ballpoint, gel and fine felt-tip pens from 2 to 11.5 mm work with the small collets.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Three ways to run it</h2>
+    <p class="muted">Each level builds on the one before it. Start with Simple. You can stop there.</p>
+    <div class="cols">
+      <div class="panel">
+        <p class="eyebrow">Simple</p>
+        <h3>Browser and SD card</h3>
+        <p>Write a card in the <a href="/card-plotter/editor/">card editor</a> and download a <code>.gcode.3mf</code>. Copy it to the printer's SD card, or open it in Bambu Studio, and print it. No printer settings to change.</p>
+        <p>The print pauses over the card so you can set the pen height by hand, then you press Resume.</p>
+        <p><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/web">Editor code</a></p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Advanced</p>
+        <h3>A Raspberry Pi bridge</h3>
+        <p>A small Python bridge on a Raspberry Pi, or any computer on your network, checks each file and sends it to the printer over your network. It refuses any file that heats, extrudes or puts the pen down outside the card.</p>
+        <p>Needs LAN Only Mode and Developer Mode on the A1.</p>
+        <p><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/bridge">Bridge code</a></p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Maximum</p>
+        <h3>Your own server</h3>
+        <p>Run a web app with a job queue. Write cards on your phone and press Send. Pause or cancel from the phone, and calibrate live by jogging the pen onto the card corners. The pen height is saved, so prints no longer pause.</p>
+        <p>This is reference code to wire into your own login and database.</p>
+        <p><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/reference/server">Server reference code</a></p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:12px">Full setup steps are in the <a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter">project README</a>.</p>
+  </section>
+
+  <section class="block">
+    <h2>Status</h2>
+    <div class="callout">
+      <p style="margin:0">The G-code is checked in tests and against the bridge's safety rules. Printing a downloaded file from the SD card or Bambu Studio has not been tested on a printer yet. Watch the first card with your hand near the stop button.</p>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

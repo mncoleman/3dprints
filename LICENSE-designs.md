@@ -1,6 +1,6 @@
 # License for the printable designs
 
-The 3D designs in `pen-holder/`, `holder/` and `guard/` (OpenSCAD sources, STL files, sliced print files and preview images) are
+The 3D designs in this repository, such as `card-plotter/pen-holder/`, `card-plotter/holder/` and `card-plotter/guard/` (OpenSCAD sources, STL files, sliced print files and preview images) are
 Copyright (c) 2026 Matthew Coleman and licensed under the
 **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License** (CC BY-NC-SA 4.0).
 

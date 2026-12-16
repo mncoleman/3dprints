@@ -26,24 +26,26 @@
 }
 
 :root {
-  --background: 225 20% 97%;
-  --foreground: 0 0% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 3.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 3.9%;
-  --primary: 204 98% 24%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 225 14% 94%;
-  --secondary-foreground: 0 0% 9%;
-  --muted: 225 14% 94%;
-  --muted-foreground: 225 6% 42%;
-  --accent: 225 14% 94%;
-  --accent-foreground: 0 0% 9%;
-  --destructive: 0 72% 46%;
-  --border: 225 10% 10% / 0.12;
-  --input: 225 10% 10% / 0.16;
-  --ring: 204 98% 24%;
+  /* dark only, to match the catalog site */
+  color-scheme: dark;
+  --background: 0 0% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 7%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 7%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 0 0% 9%;
+  --secondary: 0 0% 14.9%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14.9%;
+  --muted-foreground: 0 0% 63.9%;
+  --accent: 0 0% 14.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 72% 51%;
+  --border: 0 0% 100% / 0.12;
+  --input: 0 0% 100% / 0.16;
+  --ring: 0 0% 83%;
   --radius: 0.75rem;
 }
 

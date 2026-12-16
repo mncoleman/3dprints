@@ -1,9 +1,9 @@
-name: Deploy card editor to GitHub Pages
+name: Deploy site to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "card-plotter/web/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -18,26 +18,32 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
+          cache-dependency-path: card-plotter/web/package-lock.json
+      - name: Build the card editor
+        working-directory: card-plotter/web
         env:
-          # Served at the root of a custom domain (web/public/CNAME). Without a custom domain the site is at
-          # https://<user>.github.io/<repo>/: set this to /<repo>/ and delete web/public/CNAME.
-          VITE_BASE: /
+          # The editor is served at https://3dprints.mncoleman.com/card-plotter/editor/
+          VITE_BASE: /card-plotter/editor/
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Assemble the site
+        run: |
+          mkdir -p dist/card-plotter/editor
+          cp -R site/. dist/
+          cp -R card-plotter/web/dist/. dist/card-plotter/editor/
+          echo "3dprints.mncoleman.com" > dist/CNAME
+          touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/dist
+          path: dist
 
   deploy:
     needs: build

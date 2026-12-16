@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Calibration | Index card plotter</title>
+<meta name="description" content="Centre the writing on the card and set the pen height for the index card plotter.">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="page-head" style="padding-bottom:16px">
+    <p class="eyebrow"><a href="/" style="text-decoration:none;color:inherit">Catalog</a> / <a href="/card-plotter/" style="text-decoration:none;color:inherit">Index card plotter</a></p>
+    <h1>Calibration</h1>
+  </div>
+  <nav class="subnav" aria-label="Project sections">
+    <a href="/card-plotter/">Overview</a>
+    <a href="/card-plotter/assembly/">Prints and assembly</a>
+    <a href="/card-plotter/editor/">Card editor</a>
+    <a href="/card-plotter/calibration/" aria-current="page">Calibration</a>
+  </nav>
+
+  <div class="cta-band">
+    <div>
+      <p class="big">Start with a calibration card</p>
+      <p class="muted">Opens the card editor on its Calibration card tab.</p>
+    </div>
+    <a class="btn primary" href="../editor/#calibration">Make a calibration card</a>
+  </div>
+
+  <section class="block">
+    <p class="lead" style="max-width:75ch">Calibration answers two questions: where is the card, so the writing is centred on it, and how high is the pen, so it touches the card with light, even pressure. You do the position once, and again whenever you move the card holder or change the pen holder. In the Simple and Advanced setups you set the pen height by hand at the start of every print.</p>
+  </section>
+
+  <section class="block">
+    <h2>How the numbers fit together</h2>
+    <p>All positions are in Bambu A1 bed millimetres. X goes left to right, Y goes from the front (toward you) to the back, and (0, 0) is the front-left corner of the plate.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Card centre X / Y</td><td class="mono nw">128 / 128</td><td>Where the pen tip should be at the centre of the card. 128, 128 is the middle of the bed, where the clips hold the card holder.</td></tr>
+        <tr><td>Pen offset X / Y</td><td class="mono nw">0 / -32</td><td>Where the pen tip is relative to the nozzle. The pen hangs about 32 mm in front of the nozzle on the A1 Plotter Module Cap, so Y is negative.</td></tr>
+        <tr><td>Pen height at the pause</td><td class="mono nw">4.0 mm</td><td>Where the nozzle stops above the plate while you set the pen.</td></tr>
+        <tr><td>Pen press</td><td class="mono nw">0.2 mm</td><td>How much further the pen goes down while drawing, after it first touches the card.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The printer moves the nozzle, so the G-code aims the nozzle at the card position minus the pen offset. An error in the pen offset therefore shows up exactly like an error in the card centre. <strong>You only need to tune the card centre.</strong> Leave the pen offset at its default unless you built a different pen mount.</p>
+  </section>
+
+  <section class="block">
+    <h2>Simple and Advanced: the calibration card</h2>
+    <ol class="num">
+      <li>Put the card holder in the middle of the bed with its clips, and a blank card in the holder. If you use a smooth plate, make sure the holder sits flat.</li>
+      <li>In the <a href="../editor/#calibration">card editor</a>, open <strong>Calibration card</strong> and download it. With the bridge, use <code>cardbridge send</code> on the <code>.gcode</code> download instead.</li>
+      <li>Start the print. The printer homes, touches the bare plate at the front-left (X40, Y18) to find Z, then moves the pen over the centre of the card and pauses.</li>
+      <li><strong>Set the pen.</strong> Loosen the nut, slide the pen down until its tip just touches the card, then tighten the nut. Press Resume.</li>
+      <li>It draws a rectangle 5 mm inside each edge of the card, a cross at the centre, and the word BACK on the side toward the back of the printer.</li>
+      <li>Take the card out and measure the four gaps between the rectangle and the card edges with a ruler. Keep the card the way it was printed, so BACK is the back gap.</li>
+      <li>Change the settings:
+        <ul class="plain">
+          <li><strong>Card centre X</strong> changes by <strong>(R - L) / 2</strong>, where L is the left gap and R is the right gap.</li>
+          <li><strong>Card centre Y</strong> changes by <strong>(B - F) / 2</strong>, where F is the front gap (toward you) and B is the back gap.</li>
+          <li>Example: left gap 7 mm, right gap 3 mm. The drawing is 2 mm too far right, and (3 - 7) / 2 = -2, so lower card centre X by 2.</li>
+        </ul>
+      </li>
+      <li>Print another calibration card. When all four gaps are 5 mm, within about 0.5 mm, you are done.</li>
+    </ol>
+    <p>If the rectangle is bigger or smaller than the card by more than a millimetre or two, check that the card really is 3 x 5 in (76.2 x 127 mm).</p>
+    <p>With the bridge, copy the final card centre and pen offset into <code>CARD_CX</code>, <code>CARD_CY</code>, <code>PEN_DX</code> and <code>PEN_DY</code> in <code>card-plotter.env</code>. The bridge refuses any file that puts the pen down outside the card it expects.</p>
+  </section>
+
+  <section class="block">
+    <h2>Maximum: live calibration from your phone</h2>
+    <p>With the full setup (<code>reference/server/</code> and <code>cardbridge run</code>), calibration is interactive and also saves the pen height.</p>
+    <ol class="num">
+      <li>Open the calibration page and press Start. The bridge homes the printer, touches the plate, moves the pen over the centre of the card and waits while you mount and set the pen. Press Continue, and it moves the pen tip over where it expects the card's front-left corner to be.</li>
+      <li>Use the arrow buttons (10, 1 and 0.1 mm steps) to move the pen tip exactly onto the front-left corner of the card pocket, and press Record. Do the same for the back-right corner.</li>
+      <li>The server works out the card centre from the two corners, warns you if the measured size is more than 2 mm off a 3 x 5 card, and saves it together with the pen height. From then on cards print without the pen-setting pause.</li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Tips</h2>
+    <div class="cols">
+      <div class="panel"><h3>Pen pressure</h3><p>Lines that skip or fade usually mean too little pressure. Raise <strong>Pen press</strong> in 0.1 mm steps, up to about 0.5 mm. Too much pressure makes ballpoints blob and bends felt tips.</p></div>
+      <div class="panel"><h3>Pens</h3><p>Gel and fine felt-tip pens give the cleanest lines. Ballpoints need a little more pressure and can skip at the start of a stroke. Choose the collet whose range includes your pen's diameter where it passes through the collet, near the tip.</p></div>
+      <div class="panel"><h3>Speed</h3><p>30 mm/s drawing speed is a good start. Slow down for gel pens that skip on fast strokes.</p></div>
+      <div class="panel"><h3>Before the first print</h3><p>Check that nothing sits under the probe point at the front-left of the plate (X40, Y18). The front clip goes in the middle of the front edge, well clear of it. Move the head by hand to check that the pen clears the clips and the card holder.</p></div>
+      <div class="panel"><h3>Two-sided cards</h3><p>These pause halfway. Turn the card over about its long edge, like turning a calendar page, so the left and right ends stay where they were, then press Resume.</p></div>
+      <div class="panel"><h3>Keep the plate clean</h3><p>The nozzle touches the bare plate to find Z, so debris there changes the pen height.</p></div>
+      <div class="panel"><h3>Stop button</h3><p>Keep a hand near it on the first few prints. If anything looks wrong, stop the print and raise the pen in the holder.</p></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/site.js"></script>
+</body>
+</html>

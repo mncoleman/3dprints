@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<title>3D prints: free projects with files, guides and tools</title>
+<meta name="description" content="Free 3D-print projects with print files, assembly guides and browser tools.">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Catalog</p>
+    <h1>Free 3D prints</h1>
+    <p class="lead">Each project has print files, an assembly guide and any tools needed to run it. Everything here is free to download.</p>
+  </div>
+  <div class="catalog" id="catalog" aria-live="polite"><p class="muted">Loading projects...</p></div>
+  <noscript><p><a href="/card-plotter/">Index card plotter</a></p></noscript>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("catalog");
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  fetch("/catalog.json").then(function (r) { return r.json(); }).then(function (items) {
+    el.innerHTML = items.map(function (p) {
+      var href = "/" + encodeURIComponent(p.slug) + "/";
+      return '<a class="product" href="' + href + '">' +
+        '<div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy"></div>' +
+        '<div class="body"><h3>' + esc(p.title) + '</h3><p class="summary">' + esc(p.summary) + '</p>' +
+        '<div class="tags">' + (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' +
+        '<div class="foot"><span class="badge">' + esc(p.status || "Free") + '</span><span class="cta">View &rarr;</span></div></div></a>';
+    }).join("");
+  }).catch(function () { el.innerHTML = '<p class="muted">The catalog did not load. Reload the page to try again.</p>'; });
+})();
+</script>
+</body>
+</html>

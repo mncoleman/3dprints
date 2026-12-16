@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "card-plotter",
+    "title": "Index card plotter",
+    "summary": "Write on 3x5 index cards with a real pen on a Bambu Lab A1.",
+    "image": "/card-plotter/hero.png",
+    "tags": ["Bambu A1", "Pen plotter", "Card editor"],
+    "status": "Free"
+  }
+]

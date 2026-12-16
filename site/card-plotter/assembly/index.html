@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Prints and assembly | Index card plotter</title>
+<meta name="description" content="Print files, a 3D assembly guide, the collet table and the card holder for the index card plotter.">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="page-head" style="padding-bottom:16px">
+    <p class="eyebrow"><a href="/" style="text-decoration:none;color:inherit">Catalog</a> / <a href="/card-plotter/" style="text-decoration:none;color:inherit">Index card plotter</a></p>
+    <h1>Prints and assembly</h1>
+  </div>
+  <nav class="subnav" aria-label="Project sections">
+    <a href="/card-plotter/">Overview</a>
+    <a href="/card-plotter/assembly/" aria-current="page">Prints and assembly</a>
+    <a href="/card-plotter/editor/">Card editor</a>
+    <a href="/card-plotter/calibration/">Calibration</a>
+  </nav>
+
+  <section class="block">
+    <h2>Assemble the pen holder</h2>
+    <p class="muted" style="max-width:75ch">A stiff spring carrier, swappable TPU collets and a printed nut. The tube, carrier and coupler are square, so the coupler cannot spin while you tighten the nut. It mounts on the Cap from the A1 Plotter Module, shown here as a grey block. The model shows the small family with the 5 to 8.5 mm collet and an 8 mm pen.</p>
+    <div class="callout dashed"><strong>The Cap is not included.</strong> Download it from the <a href="https://makerworld.com/en/models/2433877">A1 Plotter Module on MakerWorld</a>. It belongs to its creator and is licensed there.</div>
+    <div class="viewer">
+      <div class="view">
+        <canvas id="c" aria-label="3D model of the pen holder"></canvas>
+        <div class="hint">Drag to turn, pinch or scroll to zoom</div>
+        <div class="load" id="load">Loading model...</div>
+        <div class="ctl">
+          <button class="btn" id="prev">Back</button>
+          <button class="btn primary" id="next">Next step</button>
+          <label for="ex">Apart <input id="ex" type="range" min="0" max="100" value="100"> Together</label>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="now" id="now">Step 0 of 8</div>
+        <h3 id="title">The finished holder</h3>
+        <p class="what" id="what"></p>
+        <p class="tip" id="tip"></p>
+        <ol class="steps" id="list"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="print">
+    <h2>Print these</h2>
+    <p class="muted">Ready-sliced for the A1 with a 0.4 mm nozzle and a textured PEI plate. Open a file in Bambu Studio, or copy it to the printer's SD card.</p>
+    <h3 style="margin:0 0 8px">Pen holder</h3>
+    <div class="tablebox"><table>
+      <thead><tr><th>Get</th><th>File</th><th>Parts</th><th>Material</th><th>Time</th></tr></thead>
+      <tbody><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/pen-holder/print/pen-holder-square-core-PLA.gcode.3mf" download>Download</a></td><td><code>pen-holder-square-core-PLA.gcode.3mf</code></td><td>Tube, carrier, 11.5 mm coupler, nut</td><td>PLA, 0.16 mm, 4 walls, 40% infill, brim</td><td class="nw">5 h 25 m</td></tr><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/pen-holder/print/pen-holder-square-PLA.gcode.3mf" download>Download</a></td><td><code>pen-holder-square-PLA.gcode.3mf</code></td><td>Same, plus the 5.3 and 8.8 mm couplers</td><td>PLA</td><td class="nw">8 h 40 m</td></tr><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/pen-holder/print/pen-holder-collets-TPU.gcode.3mf" download>Download</a></td><td><code>pen-holder-collets-TPU.gcode.3mf</code></td><td>The three collets</td><td>TPU (95A), 100% infill, brim</td><td class="nw">1 h 15 m</td></tr></tbody>
+    </table></div>
+    <p>Print the collets in TPU. Rigid collets in PLA or PETG snapped at the base of the fingers. The TPU fingers are wide and thicken toward their root.</p>
+    <p>All parts print without supports, already in print orientation. Check in the slice preview that the carrier's 0.9 mm leaf gaps stay open.</p>
+    <div class="callout">The round-bore version of the carrier, coupler and nut has been printed and fitted. The square tube, square carrier and square coupler, and the TPU collets, are new and have not been printed yet. Check that the coupler slides through the tube and clicks into the carrier without forcing.</div>
+  </section>
+
+  <section class="block" id="collets">
+    <h2>Choose a collet</h2>
+    <p class="muted">Measure the pen within the last 15 mm of its tip.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Pen diameter at the tip</th><th>Collet</th><th>Coupler</th></tr></thead>
+      <tbody>
+        <tr><td>2 to 5 mm (bare refills)</td><td><code>S_Collet_2-5</code></td><td><code>S_Sq_Coupler_B5.3</code> or <code>B11.8</code></td></tr>
+        <tr><td>5 to 8.5 mm (thin pens)</td><td><code>S_Collet_5-8.5</code></td><td><code>S_Sq_Coupler_B8.8</code> or <code>B11.8</code></td></tr>
+        <tr><td>8 to 11.5 mm (most ballpoint and gel pens)</td><td><code>S_Collet_8-11.5</code></td><td><code>S_Sq_Coupler_B11.8</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>The 11.5 mm coupler (<code>S_Sq_Coupler_B11.8</code>) takes every collet. The smaller bores only guide thin refills along their length. For another range, run <code>./make_collet.sh 3 6</code> from the pen-holder folder (keep the span under 3.5 mm).</p>
+    <p>Couplers with <code>_Stop</code> in the name have a closed top. The back of the pen rests on it, so the same pen always sits at the same depth. Spacer discs (<code>S_Spacers_*</code>) under the lid lower the tip in 1 and 2 mm steps. This suits short pens and refills of about 100 to 110 mm.</p>
+    <p>To swap pens, loosen the nut, pull the pen out, change the collet if the new pen is a different size, push the pen in and tighten the nut.</p>
+  </section>
+
+  <section class="block" id="holder">
+    <h2>Card holder and clips</h2>
+    <div class="holder-fig">
+      <img src="holder-layout.png" alt="Layout of the card holder and its clips on the A1 bed" width="800" height="600">
+      <div>
+        <p>A magnetic holder for one 3x5 index card, held in the middle of the bed by L-shaped fence clips that hook over the edges of the build plate. There is no measuring: a small spring at the tip of each clip takes up about 1 mm either way of plate size.</p>
+        <ul class="plain">
+          <li><strong>Holder:</strong> 147.9 x 97.1 x 2.4 mm. The card sits in a 0.8 mm pocket with finger notches at the ends. Six 6 x 2 mm magnet pockets on the underside.</li>
+          <li><strong>Side clips:</strong> print 4. Two on the left edge, two on the right.</li>
+          <li><strong>Back clips:</strong> print 2. Two on the back edge, 50 mm either side of the centre, straddling the plate's rear handle.</li>
+          <li><strong>Front clip:</strong> print 1, centred on the front edge. Its arm is 10 mm longer to hook over the plate's front lip.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:14px">Each clip has two 6 x 2 mm magnet pockets under its arm, so you need 22 magnets in total. Glue them in flush. The clips only fence the holder in and the magnets keep it flat. The holder centres the card at bed X128, Y128, which is the card editor's default card centre.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Get</th><th>File</th><th>Parts</th><th>Material</th><th>Time</th></tr></thead>
+      <tbody><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/card-holder-PLA.gcode.3mf" download>Download</a></td><td><code>card-holder-PLA.gcode.3mf</code></td><td>Card holder</td><td>PLA</td><td class="nw">1 h 40 m</td></tr><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/card-clips-PETG.gcode.3mf" download>Download</a></td><td><code>card-clips-PETG.gcode.3mf</code></td><td>All 7 clips (4 side, 2 back, 1 front)</td><td>PETG</td><td class="nw">2 h 5 m</td></tr></tbody>
+    </table></div>
+    <p>Print the clips in PETG so the springs flex. They print upside down, with the arm on the bed and the leg up. The plate's front lip and rear handle were measured from a render of the Bambu PEI plate (257 mm square, 10 mm front lip). If your plate differs, print the <code>test</code> part first.</p>
+  </section>
+
+  <section class="block" id="source">
+    <h2>Source files</h2>
+    <p class="muted">STL files are already in print orientation. The OpenSCAD files are the parametric sources.</p>
+    <ul class="plain">
+      <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder/stl">Pen holder STL files</a>. <code>S_Sq_*</code> is the square family used above. <code>S_*</code> without <code>Sq</code> is the round version for the A1 Plotter Module's own tube. <code>L_*</code> is a large family for 11.5 to 16 mm markers, round and not tested.</li>
+      <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder/pen_holder.scad">pen_holder.scad</a> and <a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder/assembly.scad">assembly.scad</a></li>
+      <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/holder/stl">Card holder and clip STL files</a></li>
+      <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/holder/card_holder.scad">card_holder.scad</a></li>
+      <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder">Pen holder README</a> and <a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/holder">card holder README</a></li>
+    </ul>
+    <p class="muted" style="margin-top:12px">Printable designs are licensed CC BY-NC-SA 4.0.</p>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const STEPS=[
+ {t:"The finished holder",w:"Everything in place. The pen hangs in front of the print head and the spring carrier lets it give about 1 mm when it presses on the card.",tip:"Use Next step to build it up one part at a time.",p:null},
+ {t:"Cap on the print head",w:"Clip the Cap from the A1 Plotter Module (MakerWorld model 2433877, download it there) onto the A1 print head.",tip:"The grey block stands in for the Cap; the pale box behind it is the print head.",p:"cap"},
+ {t:"Slide in the Tube",w:"Push the Tube's dovetail up into the groove on the Cap until it stops at the closed end.",tip:"It should slide in by hand. If it binds, sand the dovetail lightly.",p:"tube"},
+ {t:"Press on the carrier",w:"Press the carrier's stub into the top of the Tube. The leaf springs face sideways.",tip:"The leaf gaps must be open, so check your print.",p:"carrier"},
+ {t:"Push the coupler up",w:"Feed the coupler up from below, through the Tube and the carrier, until its top snaps onto the ledge in the carrier. Line its flats up with the square bore; any of the four ways works.",tip:"The threaded collar stays at the bottom, below the Tube.",p:"coupler"},
+ {t:"Plug in the collet",w:"Push the collet for your pen size into the socket at the bottom of the coupler, fingers pointing down.",tip:"Pick the collet that matches your pen: 2 to 5 mm for bare refills, 5 to 8.5 mm for thin pens, 8 to 11.5 mm for most ballpoint and gel pens.",p:"collet"},
+ {t:"Start the nut",w:"Thread the nut onto the coupler's collar two or three turns. Leave it loose.",tip:"Loose means the collet fingers are still open.",p:"nut"},
+ {t:"Drop in the pen",w:"Slide the pen down from the top until the tip sticks out below the collet.",tip:"Set the exact height during calibration: lower the pen until it just touches the card.",p:"pen"},
+ {t:"Tighten the nut",w:"Turn the nut by hand until the pen no longer slips. The square coupler can't turn, so you don't need to hold it.",tip:"Hand tight is enough. To swap pens, loosen the nut, pull the pen and change the collet if needed.",p:"nut",tight:true}
+];
+const ORDER=["cap","tube","carrier","coupler","collet","nut","pen"];
+const OFF={cap:[0,0,40],tube:[0,-70,0],carrier:[0,60,0],coupler:[0,-115,0],collet:[0,-150,0],nut:[0,-175,0],pen:[0,175,0]};
+const COL={cap:0x8a93a8,tube:0xd9822b,carrier:0x2e9c6a,coupler:0xb07a3c,collet:0xe0b030,nut:0xcfc48a,pen:0x1240e0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list=document.getElementById("list");
+list.innerHTML=STEPS.map((s,i)=>i?`<li><button data-i="${i}"><b>${i}</b>${esc(s.t)}</button></li>`:"").join("");
+
+const cv=document.getElementById("c"),view=cv.parentElement;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,1,4000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667088,0.9));
+const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(-150,250,-200);S.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.35);dl2.position.set(200,-50,150);S.add(dl2);
+const root=new THREE.Group();S.add(root);
+const ctrl=new THREE.OrbitControls(cam,cv);ctrl.enableDamping=true;
+const C0=new THREE.Vector3(128,110,-10);
+const NUTAX=[0.07,-2.0];   // pen axis (x, z) in scene coords: the nut spins about it
+const head=new THREE.Mesh(new THREE.BoxGeometry(70,120,50),new THREE.MeshStandardMaterial({color:0x9aa3b8,transparent:true,opacity:.18,depthWrite:false}));
+head.position.set(128-C0.x,120-C0.y,12.4+25-C0.z);root.add(head);
+const meshes={};
+let step=0,ex=1,cur=0,target=0;
+
+function resize(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(resize);ro.observe(view);
+
+function b64(s,T){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);}
+
+function placeAll(k){
+  ORDER.forEach(n=>{const m=meshes[n];if(!m)return;
+    const idx=ORDER.indexOf(n)+1;
+    const shown=step===0||idx<=STEPS[step].pIdx;
+    m.visible=shown;
+    const active=step>0&&n===STEPS[step].p;
+    const sep=step===0?k:(active&&!STEPS[step].tight?k:0);
+    const o=OFF[n],pv=n==="nut"?NUTAX:[0,0];m.position.set(o[0]*sep+pv[0],o[1]*sep,o[2]*sep+pv[1]);
+    m.material.emissive.setHex(active?0x331100:0x000000);
+    m.material.opacity=step>0&&!active?0.55:1;m.material.transparent=step>0&&!active;
+  });
+  // nut: loose (6 mm down) until the tighten step, which screws it up 6 mm as k goes 1 -> 0
+  if(meshes.nut){
+    const tk=step>0&&STEPS[step].tight;
+    if(step>0)meshes.nut.position.y+=tk?-6*k:-6;
+    meshes.nut.rotation.y=tk?-k*4*Math.PI:0;   // 3 mm pitch: 6 mm of travel = 2 turns
+  }
+}
+STEPS.forEach((s,i)=>{s.pIdx=(s.p&&!s.tight)?ORDER.indexOf(s.p)+1:7;});
+
+function show(i){
+  step=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[step];
+  document.getElementById("now").textContent=`Step ${step} of ${STEPS.length-1}`;
+  document.getElementById("title").textContent=s.t;
+  document.getElementById("what").textContent=s.w;
+  document.getElementById("tip").textContent=s.tip;
+  list.querySelectorAll("button").forEach(b=>{if(+b.dataset.i===step)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+  document.getElementById("prev").disabled=step===0;
+  document.getElementById("next").textContent=step===STEPS.length-1?"Start over":"Next step";
+  cur=1;target=0;document.getElementById("ex").value=100;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)cur=0;
+  if(step===0){cur=0;target=0;}
+}
+document.getElementById("next").onclick=()=>show(step===STEPS.length-1?0:step+1);
+document.getElementById("prev").onclick=()=>show(step-1);
+list.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i);});
+document.getElementById("ex").oninput=e=>{target=1-e.target.value/100;cur=target;};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(step+1);if(e.key==="ArrowLeft")show(step-1);});
+
+function loop(){requestAnimationFrame(loop);cur+=(target-cur)*0.08;if(Math.abs(cur-target)<0.002)cur=target;placeAll(cur);ctrl.update();R.render(S,cam);}
+
+fetch("parts.json").then(r=>r.json()).then(d=>{
+  ORDER.forEach(n=>{const p=d[n];const v=b64(p.v,Int16Array),f=b64(p.f,Uint16Array);
+    const pos=new Float32Array(v.length);for(let i=0;i<v.length;i+=3){pos[i]=v[i]/50-C0.x;pos[i+1]=v[i+1]/50-C0.y;pos[i+2]=v[i+2]/50-C0.z;}
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));if(n==="nut")g.translate(-NUTAX[0],0,-NUTAX[1]);g.setIndex(new THREE.BufferAttribute(f,1));g.computeVertexNormals();
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:COL[n],roughness:.6,metalness:.05,flatShading:n!=="pen"}));
+    meshes[n]=m;root.add(m);});
+  cam.position.set(-190,60,-230);ctrl.target.set(0,-10,0);
+  document.getElementById("load").remove();resize();show(0);loop();
+}).catch(()=>{document.getElementById("load").textContent="The model did not load. Reload the page to try again.";});
+}
+</script>
+</body>
+</html>

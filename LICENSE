@@ -20,6 +20,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the code in web/, bridge/ and reference/. The printable designs in
-pen-holder/, holder/ and guard/ are licensed separately: see LICENSE-designs.md.
-Third-party parts keep their own licenses: bridge/cardbridge/LICENSE.BambuDraw and web/FONTS.md.
+This license covers the code in this repository (the catalog site in site/, and each project's
+code, e.g. card-plotter/web, card-plotter/bridge, card-plotter/reference). The printable designs
+(e.g. card-plotter/pen-holder, card-plotter/holder, card-plotter/guard) are licensed separately:
+see LICENSE-designs.md. Third-party parts keep their own licenses, e.g.
+card-plotter/bridge/cardbridge/LICENSE.BambuDraw and card-plotter/web/FONTS.md.
