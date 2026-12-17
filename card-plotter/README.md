@@ -9,7 +9,7 @@ Write on 3x5 index cards with a pen on a Bambu Lab A1. Type a card in the browse
 - A Bambu Lab A1 (256 x 256 mm bed, textured or smooth PEI plate).
 - The **Cap** from the [A1 Plotter Module](https://makerworld.com/en/models/2433877) on MakerWorld (by its original creator; download it there). It clips onto the print head. Everything else is in this repository.
 - The pen holder in [`pen-holder/`](pen-holder/): tube, spring carrier, coupler, a collet for your pen size and the nut.
-- The card holder and clips in [`holder/`](holder/), plus 22 magnets (6 x 2 mm).
+- The card holder and its four spring arms in [`holder/`](holder/), plus 16 magnets (6 x 2 mm).
 - Pens: most ballpoint, gel and fine felt-tip pens from 2 to 11.5 mm work with the small collets.
 
 ## Pick your setup
@@ -82,7 +82,7 @@ The bridge only makes outbound HTTPS requests, so the Pi needs no open ports.
 | [`bridge/`](bridge/) | Python bridge: printer connection, safety validator, job loop and live calibration. |
 | [`reference/server/`](reference/server/) | Server side of the Maximum setup (reference code). |
 | [`pen-holder/`](pen-holder/) | Pen holder: OpenSCAD source, STLs and sliced print files. |
-| [`holder/`](holder/) | Magnetic card holder and fence clips: OpenSCAD source, STLs and sliced print files. |
+| [`holder/`](holder/) | Magnetic card holder with spring arms (and the older fence clips): OpenSCAD source, STLs and sliced print files. |
 | [`guard/`](guard/) | An older full-bed guard, replaced by `holder/`. |
 | [`docs/`](docs/) | Calibration guide. |
 

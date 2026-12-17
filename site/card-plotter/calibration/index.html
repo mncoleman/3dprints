@@ -45,7 +45,7 @@
     <div class="tablebox"><table>
       <thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td>Card centre X / Y</td><td class="mono nw">128 / 128</td><td>Where the pen tip should be at the centre of the card. 128, 128 is the middle of the bed, where the clips hold the card holder.</td></tr>
+        <tr><td>Card centre X / Y</td><td class="mono nw">128 / 128</td><td>Where the pen tip should be at the centre of the card. 128, 128 is the middle of the bed, where the spring arms hold the card holder.</td></tr>
         <tr><td>Pen offset X / Y</td><td class="mono nw">0 / -32</td><td>Where the pen tip is relative to the nozzle. The pen hangs about 32 mm in front of the nozzle on the A1 Plotter Module Cap, so Y is negative.</td></tr>
         <tr><td>Pen height at the pause</td><td class="mono nw">4.0 mm</td><td>Where the nozzle stops above the plate while you set the pen.</td></tr>
         <tr><td>Pen press</td><td class="mono nw">0.2 mm</td><td>How much further the pen goes down while drawing, after it first touches the card.</td></tr>
@@ -57,7 +57,7 @@
   <section class="block">
     <h2>Simple and Advanced: the calibration card</h2>
     <ol class="num">
-      <li>Put the card holder in the middle of the bed with its clips, and a blank card in the holder. If you use a smooth plate, make sure the holder sits flat.</li>
+      <li>Hook the card holder's spring arms over the plate edges, and put a blank card in the holder. If you use a smooth plate, make sure the holder sits flat.</li>
       <li>In the <a href="../editor/#calibration">card editor</a>, open <strong>Calibration card</strong> and download it. With the bridge, use <code>cardbridge send</code> on the <code>.gcode</code> download instead.</li>
       <li>Start the print. The printer homes, touches the bare plate at the front-left (X40, Y18) to find Z, then moves the pen over the centre of the card and pauses.</li>
       <li><strong>Set the pen.</strong> Loosen the nut, slide the pen down until its tip just touches the card, then tighten the nut. Press Resume.</li>
@@ -92,7 +92,7 @@
       <div class="panel"><h3>Pen pressure</h3><p>Lines that skip or fade usually mean too little pressure. Raise <strong>Pen press</strong> in 0.1 mm steps, up to about 0.5 mm. Too much pressure makes ballpoints blob and bends felt tips.</p></div>
       <div class="panel"><h3>Pens</h3><p>Gel and fine felt-tip pens give the cleanest lines. Ballpoints need a little more pressure and can skip at the start of a stroke. Choose the collet whose range includes your pen's diameter where it passes through the collet, near the tip.</p></div>
       <div class="panel"><h3>Speed</h3><p>30 mm/s drawing speed is a good start. Slow down for gel pens that skip on fast strokes.</p></div>
-      <div class="panel"><h3>Before the first print</h3><p>Check that nothing sits under the probe point at the front-left of the plate (X40, Y18). The front clip goes in the middle of the front edge, well clear of it. Move the head by hand to check that the pen clears the clips and the card holder.</p></div>
+      <div class="panel"><h3>Before the first print</h3><p>Check that nothing sits under the probe point at the front-left of the plate (X40, Y18). The front arm sits in the middle of the front edge, well clear of it. Move the head by hand to check that the pen clears the arms and the card holder.</p></div>
       <div class="panel"><h3>Two-sided cards</h3><p>These pause halfway. Turn the card over about its long edge, like turning a calendar page, so the left and right ends stay where they were, then press Resume.</p></div>
       <div class="panel"><h3>Keep the plate clean</h3><p>The nozzle touches the bare plate to find Z, so debris there changes the pen height.</p></div>
       <div class="panel"><h3>Stop button</h3><p>Keep a hand near it on the first few prints. If anything looks wrong, stop the print and raise the pen in the holder.</p></div>

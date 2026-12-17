@@ -8,7 +8,7 @@ All positions are in Bambu A1 bed millimetres: X goes left to right, Y goes from
 
 | Setting | Default | Meaning |
 |---|---|---|
-| Card centre X / Y | 128 / 128 | Where the **pen tip** should be at the centre of the card. 128, 128 is the middle of the bed, where the clips hold the card holder. |
+| Card centre X / Y | 128 / 128 | Where the **pen tip** should be at the centre of the card. 128, 128 is the middle of the bed, where the spring arms hold the card holder. |
 | Pen offset X / Y | 0 / -32 | Where the pen tip is relative to the nozzle. The pen hangs about 32 mm in front of the nozzle on the A1 Plotter Module Cap, so Y is negative. |
 | Pen height at the pause | 4.0 mm | Where the nozzle stops above the plate while you set the pen. |
 | Pen press | 0.2 mm | How much further the pen goes down while drawing, after it first touches the card. |
@@ -17,7 +17,7 @@ The printer moves the **nozzle**, so the G-code aims the nozzle at "card positio
 
 ## Simple and Advanced: the calibration card
 
-1. Put the card holder in the middle of the bed with its clips, and a blank card in the holder. If you use a smooth plate, make sure the holder sits flat.
+1. Hook the card holder's spring arms over the plate edges and put a blank card in the holder. If you use a smooth plate, make sure the holder sits flat.
 2. In the card editor, open **Calibration card** and download it. With the bridge, use `cardbridge send` on the `.gcode` download instead.
 3. Start the print. The printer homes, touches the bare plate at the front-left (X40, Y18) to find Z, then moves the pen over the centre of the card and pauses.
 4. **Set the pen**: loosen the nut, slide the pen down until its tip just touches the card, then tighten the nut. Press Resume.
@@ -46,7 +46,7 @@ With the full setup (`reference/server/` and `cardbridge run`), calibration is i
 - **Pen pressure**: lines that skip or fade usually mean too little pressure. Raise **Pen press** in 0.1 mm steps, up to about 0.5 mm. Too much pressure makes ballpoints blob and bends felt tips.
 - **Pens**: gel and fine felt-tip pens give the cleanest lines. Ballpoints need a little more pressure and can skip at the start of a stroke. Choose the collet whose range includes your pen's diameter where it passes through the collet, near the tip.
 - **Speed**: 30 mm/s drawing speed is a good start. Slow down for gel pens that skip on fast strokes.
-- **Before the first print**: check that nothing sits under the probe point at the front-left of the plate (X40, Y18; the front clip goes in the middle of the front edge, well clear of it). Move the head by hand to check that the pen clears the clips and the card holder.
+- **Before the first print**: check that nothing sits under the probe point at the front-left of the plate (X40, Y18; the front arm sits in the middle of the front edge, well clear of it). Move the head by hand to check that the pen clears the arms and the card holder.
 - **Two-sided cards** pause halfway. Turn the card over about its long edge, like turning a calendar page, so the left and right ends stay where they were, then press Resume.
 - **Keep the plate clean**: the nozzle touches the bare plate to find Z, so debris there changes the pen height.
 - **Stop button**: keep a hand near it on the first few prints. If anything looks wrong, stop the print and raise the pen in the holder.

@@ -82,25 +82,29 @@
   </section>
 
   <section class="block" id="holder">
-    <h2>Card holder and clips</h2>
+    <h2>Card holder and spring arms</h2>
     <div class="holder-fig">
-      <img src="holder-layout.png" alt="Layout of the card holder and its clips on the A1 bed" width="800" height="600">
+      <img src="holder-spring.png" alt="The card holder in the middle of the A1 plate, held by four spring arms hooked over the plate edges" width="800" height="858">
       <div>
-        <p>A magnetic holder for one 3x5 index card, held in the middle of the bed by L-shaped fence clips that hook over the edges of the build plate. There is no measuring: a small spring at the tip of each clip takes up about 1 mm either way of plate size.</p>
+        <p>A magnetic holder for one 3x5 index card, held in the middle of the plate by four spring arms. Each arm clips into the holder with two T-heads and hooks over a plate edge with a deep L. The arms are 4 mm shorter than the gap they span, so you stretch each one about 4 mm to hook it on. All four pull outward, so the holder stays centred under tension.</p>
         <ul class="plain">
-          <li><strong>Holder:</strong> 147.9 x 97.1 x 2.4 mm. The card sits in a 0.8 mm pocket with finger notches at the ends. Six 6 x 2 mm magnet pockets on the underside.</li>
-          <li><strong>Side clips:</strong> print 4. Two on the left edge, two on the right.</li>
-          <li><strong>Back clips:</strong> print 2. Two on the back edge, 50 mm either side of the centre, straddling the plate's rear handle.</li>
-          <li><strong>Front clip:</strong> print 1, centred on the front edge. Its arm is 10 mm longer to hook over the plate's front lip.</li>
+          <li><strong>Holder:</strong> 147.9 x 97.1 x 3.0 mm. The card sits in a 0.8 mm pocket with finger notches at the ends. Six magnet pockets on the underside, each with a 1 mm roof.</li>
+          <li><strong>Side arms:</strong> print 2, one for the left edge and one for the right.</li>
+          <li><strong>Front arm:</strong> print 1. It hooks over the plate's front lip.</li>
+          <li><strong>Back arm:</strong> print 1. It hooks over the plate's rear handle tab.</li>
+          <li><strong>Springs:</strong> three flat rings per arm, about 4 N per arm when hooked on (3 to 5 N if your plate is a millimetre off). The links between the rings are 3 to 4 mm wide with rounded inside corners so they do not snap.</li>
         </ul>
       </div>
     </div>
-    <p style="margin-top:14px">Each clip has two 6 x 2 mm magnet pockets under its arm, so you need 22 magnets in total. Glue them in flush. The clips only fence the holder in and the magnets keep it flat. The holder centres the card at bed X128, Y128, which is the card editor's default card centre.</p>
+    <p style="margin-top:14px">You need 16 magnets, 6 x 2 mm: 6 in the holder, 2 in each side arm and 3 in the front and back arms. Glue them in flush. After fitting, print the calibration card once: the holder centres itself and can sit up to about 1 mm off the bed centre.</p>
     <div class="tablebox"><table>
       <thead><tr><th>Get</th><th>File</th><th>Parts</th><th>Material</th><th>Time</th></tr></thead>
-      <tbody><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/card-holder-PLA.gcode.3mf" download>Download</a></td><td><code>card-holder-PLA.gcode.3mf</code></td><td>Card holder</td><td>PLA</td><td class="nw">1 h 40 m</td></tr><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/card-clips-PETG.gcode.3mf" download>Download</a></td><td><code>card-clips-PETG.gcode.3mf</code></td><td>All 7 clips (4 side, 2 back, 1 front)</td><td>PETG</td><td class="nw">2 h 5 m</td></tr></tbody>
+      <tbody><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/spring-holder-PLA.gcode.3mf" download>Download</a></td><td><code>spring-holder-PLA.gcode.3mf</code></td><td>Card holder</td><td>PLA</td><td class="nw">1 h 55 m</td></tr><tr><td class="nw"><a class="btn small" href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/spring-arms-PETG.gcode.3mf" download>Download</a></td><td><code>spring-arms-PETG.gcode.3mf</code></td><td>2 side arms, front arm, back arm</td><td>PETG, 100% infill</td><td class="nw">2 h 25 m</td></tr></tbody>
     </table></div>
-    <p>Print the clips in PETG so the springs flex. They print upside down, with the arm on the bed and the leg up. The plate's front lip and rear handle were measured from a render of the Bambu PEI plate (257 mm square, 10 mm front lip). If your plate differs, print the <code>test</code> part first.</p>
+    <p>Print the arms in PETG so the springs flex. They print upside down, with the arm on the bed and the hook leg up. The plate's front lip and rear handle were measured from a render of the Bambu PEI plate. Status: the spring-arm version has not been printed yet.</p>
+    <details style="margin-top:14px"><summary>Older version: fence clips</summary>
+      <p>The first holder used seven L-shaped fence clips, each with a small spring at its tip. They fence the holder in but cannot hold it under tension. Files: <a href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/card-holder-PLA.gcode.3mf">card-holder-PLA.gcode.3mf</a> (PLA, 1 h 40 m) and <a href="https://github.com/mncoleman/3dprints/raw/main/card-plotter/holder/print/card-clips-PETG.gcode.3mf">card-clips-PETG.gcode.3mf</a> (PETG, 2 h 5 m), source <code>card_holder.scad</code>.</p>
+    </details>
   </section>
 
   <section class="block" id="source">
@@ -109,7 +113,7 @@
     <ul class="plain">
       <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder/stl">Pen holder STL files</a>. <code>S_Sq_*</code> is the square family used above. <code>S_*</code> without <code>Sq</code> is the round version for the A1 Plotter Module's own tube. <code>L_*</code> is a large family for 11.5 to 16 mm markers, round and not tested.</li>
       <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder/pen_holder.scad">pen_holder.scad</a> and <a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder/assembly.scad">assembly.scad</a></li>
-      <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/holder/stl">Card holder and clip STL files</a></li>
+      <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/holder/stl">Card holder and spring arm STL files</a> (source: <code>card_holder_spring.scad</code>)</li>
       <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/holder/card_holder.scad">card_holder.scad</a></li>
       <li><a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/pen-holder">Pen holder README</a> and <a href="https://github.com/mncoleman/3dprints/tree/main/card-plotter/holder">card holder README</a></li>
     </ul>

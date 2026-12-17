@@ -1,4 +1,4 @@
-# Card holder and clips
+# Card holder
 
 A magnetic holder for one 3x5 index card, held in the middle of the A1's bed by L-shaped fence clips that hook over the edges of the build plate. No measuring: a small spring at the tip of each clip takes up about +/- 1 mm of plate size.
 
