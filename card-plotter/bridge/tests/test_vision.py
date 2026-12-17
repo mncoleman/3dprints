@@ -39,6 +39,27 @@ class VisionTest(unittest.TestCase):
         for k in ("HOME", "USER", "TMPDIR"):
             self.assertIn(k, kw["env"])
 
+    def test_lessons_and_examples_in_prompt(self):
+        ex = [{"path": f"/m/feedback/{n}.jpg", "label": lab, "reason": "blob", "note": note}
+              for n, lab, note in ((1, "false", "purge line"), (2, "real", None), (3, "false", None), (4, "real", "x"))]
+        _, r = self.run_check(proc(cli('{"status":"ok","reason":""}')), lessons="- bed is grey", examples=ex)
+        p = r.call_args.args[0][2]
+        self.assertIn("Notes from the owner about this printer (learned from past alerts):\n- bed is grey", p)
+        self.assertIn("Past alert that the owner marked false alarm: /m/feedback/1.jpg (blob; owner note: purge line)", p)
+        self.assertIn("Past alert that the owner marked real problem: /m/feedback/2.jpg (blob)", p)
+        self.assertNotIn("/m/feedback/4.jpg", p)         # at most 3
+        _, r = self.run_check(proc(cli('{"status":"ok","reason":""}')))
+        self.assertNotIn("Notes from the owner", r.call_args.args[0][2])
+        self.assertNotIn("Past alert", r.call_args.args[0][2])
+
+    def test_ask_returns_text_and_raises(self):
+        with mock.patch("cardbridge.vision.subprocess.run", return_value=proc(cli("- a\n- b"))) as r:
+            self.assertEqual(vision.ask("p", "sonnet", "/tmp/d"), "- a\n- b")
+        self.assertEqual(r.call_args.kwargs["cwd"], "/tmp/d")
+        with mock.patch("cardbridge.vision.subprocess.run", return_value=proc("nope")):
+            with self.assertRaises(vision.VisionError):
+                vision.ask("p", "sonnet", "/tmp/d")
+
     def test_token_passes_through_and_default_binary(self):
         with mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "tok"}):
             os.environ.pop("CLAUDE_BIN", None)

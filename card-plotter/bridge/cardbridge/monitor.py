@@ -64,7 +64,9 @@ def fmt_hms(codes):
 
 
 class Monitor:
-    def __init__(self, get_state, snapshot, vision_check, notify, clock=time.monotonic, cfg=None, log=print):
+    def __init__(self, get_state, snapshot, vision_check, notify, clock=time.monotonic, cfg=None, log=print,
+                 feedback=None):
+        self.feedback = feedback  # set only when the Telegram listener is on: alerts then carry feedback buttons
         self.get_state, self.snapshot, self.vision_check = get_state, snapshot, vision_check
         self.notify, self.clock, self.cfg, self.log = notify, clock, cfg or MonitorConfig(), log
         self._prev = None
@@ -118,14 +120,16 @@ class Monitor:
             self._q.join()
 
     # ---------- helpers ----------
-    def _say(self, text, jpeg=None):
+    def _say(self, text, jpeg=None, buttons=None):
         try:
+            if jpeg and buttons:
+                return self.notify.send_photo(jpeg, text, buttons=buttons)
             if jpeg:
-                self.notify.send_photo(jpeg, text)
-            else:
-                self.notify.send(text)
+                return self.notify.send_photo(jpeg, text)
+            return self.notify.send(text)
         except Exception as e:
             self.log(f"notify failed: {type(e).__name__}")
+            return False
 
     def _grab(self):
         jpeg = self.snapshot()
@@ -268,7 +272,73 @@ class Monitor:
                 jpeg = f.read()
         except OSError:
             jpeg = None
-        self._say(f"Possible print problem\n{self._name}: {v.reason}", jpeg)
+        caption = f"Possible print problem\n{self._name}: {v.reason}"
+        alert_id = None
+        if self.feedback is not None and jpeg:
+            try:
+                alert_id = self.feedback.new_alert(jpeg, self._name, self.cfg.strong_model, v.reason, caption)
+            except Exception as e:
+                self.log(f"could not save alert for feedback: {type(e).__name__}")
+        if alert_id is None:
+            self._say(caption, jpeg)
+            return
+        sent = self._say(caption, jpeg, buttons=[[("Real problem", f"fb:{alert_id}:real"),
+                                                  ("False alarm", f"fb:{alert_id}:false")]])
+        if isinstance(sent, int) and not isinstance(sent, bool):
+            self.feedback.set_msg_id(alert_id, sent)
+
+    # ---------- commands from the owner (Telegram listener); each runs on the worker thread ----------
+    def status_text(self):
+        st = dict(self.get_state() or {})
+        gs = st.get("gcode_state")
+        if not gs:
+            return "No printer data yet"
+        if gs not in ACTIVE:
+            return str(gs)
+        head = str(gs)
+        if st.get("mc_percent") is not None:
+            head += f" {st['mc_percent']}%"
+        bits = [head]
+        if st.get("layer_num") is not None and st.get("total_layer_num"):
+            bits.append(f"layer {st['layer_num']}/{st['total_layer_num']}")
+        rem = st.get("mc_remaining_time")
+        if isinstance(rem, (int, float)) and not isinstance(rem, bool) and rem > 0:
+            rem = int(rem)
+            bits.append(f"~{rem} min left" if rem < 120 else f"~{rem // 60} h {rem % 60} min left")
+        return ", ".join(bits)
+
+    def request_status(self):
+        def job():
+            st = dict(self.get_state() or {})
+            name = str(st.get("subtask_name") or st.get("gcode_file") or "")
+            line = self.status_text() + (f"\n{name}" if name and st.get("gcode_state") in ACTIVE else "")
+            self._say("Printer status\n" + line)
+        self._submit(job)
+
+    def request_snap(self):
+        def job():
+            try:
+                jpeg = self._grab()[0]
+            except Exception as e:
+                self._say(f"Camera error\n{e}")
+                return
+            self._say(self.status_text(), jpeg)
+        self._submit(job)
+
+    def request_check(self):
+        def job():
+            try:
+                jpeg, path = self._grab()
+            except Exception as e:
+                self._say(f"Camera error\n{e}")
+                return
+            try:
+                v = self.vision_check(path, self.cfg.strong_model, self._progress_text(dict(self.get_state() or {})))
+            except Exception as e:
+                self._say(f"Check failed\n{e}", jpeg)
+                return
+            self._say(f"Check: {v.status}\n{v.reason}\n{self.status_text()}", jpeg)
+        self._submit(job)
 
     # ---------- main entry ----------
     def tick(self):

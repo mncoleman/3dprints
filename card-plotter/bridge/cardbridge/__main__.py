@@ -8,7 +8,8 @@
   python -m cardbridge snap [out.jpg]    save one camera frame
   python -m cardbridge check-frame [img] ask the fast vision model about an image and print the verdict
 
-MONITOR=1 turns the print monitor on inside `run` too (see MONITOR.md).
+MONITOR=1 turns the print monitor on inside `run` too; TELEGRAM_POLL=1 adds the Telegram commands and feedback
+buttons (see MONITOR.md).
 
 Config comes from the environment (see card-plotter.env.example).
 """
@@ -20,8 +21,9 @@ import sys
 import time
 import urllib.parse
 
-from . import camera, notify, vision
+from . import camera, notify, telegram_bot, vision
 from .calibrate import Runner
+from .feedback import Feedback
 from .monitor import Monitor, MonitorConfig
 from .printer import Printer
 from .validate import Limits, validate
@@ -77,10 +79,34 @@ def connect(log=print):
 def build_monitor(printer):
     """The print monitor, sharing the bridge's existing printer connection (read-only: it only reads printer.state)."""
     ip, code = env("PRINTER_IP"), env("PRINTER_ACCESS_CODE")
+    cfg = MonitorConfig.from_env()
+    fb = Feedback(cfg.monitor_dir, model=cfg.strong_model)
+
+    def check(path, model, extra=""):  # the owner's notes (and, for the strong model, past examples) ride along
+        return vision.check(path, model, extra, lessons=fb.lessons(),
+                            examples=fb.examples(3) if model == cfg.strong_model else ())
+
     return Monitor(lambda: printer.state if printer.connected else {},
-                   lambda: camera.snapshot(ip, code),
-                   lambda path, model, extra="": vision.check(path, model, extra),
-                   notify.Telegram.from_env(), cfg=MonitorConfig.from_env())
+                   lambda: camera.snapshot(ip, code), check, notify.Telegram.from_env(), cfg=cfg,
+                   feedback=fb if poll_wanted() else None)
+
+
+def poll_wanted():
+    return (telegram_bot.enabled() and bool(os.environ.get("TELEGRAM_BOT_TOKEN"))
+            and bool(os.environ.get("TELEGRAM_CHAT_ID")))
+
+
+def start_listener(mon):
+    """TELEGRAM_POLL=1: the Telegram listener (commands and feedback buttons). Only one process may poll a bot."""
+    if not telegram_bot.enabled():
+        return None
+    if not poll_wanted():
+        print("TELEGRAM_POLL is set but TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing; not listening", flush=True)
+        return None
+    bot = telegram_bot.Bot(mon.notify, mon, mon.feedback, mon.cfg.monitor_dir, os.environ["TELEGRAM_CHAT_ID"])
+    bot.start()
+    print("telegram listener on (/snap /check /status /help, alert buttons)", flush=True)
+    return bot
 
 
 def default_frame_path():
@@ -90,6 +116,7 @@ def default_frame_path():
 def watch():
     printer = connect()
     mon = build_monitor(printer)
+    start_listener(mon)
     print("watching the printer (Ctrl-C to stop)", flush=True)
     try:
         while True:
@@ -169,6 +196,8 @@ def run():
     cal = Runner(limits, printer.gcode_line, busy, home_wait=float(os.environ.get("HOME_WAIT_S", 0)))
     last_sent = None   # the calibration report the server last received
     mon = build_monitor(printer) if os.environ.get("MONITOR") == "1" else None
+    if mon:
+        start_listener(mon)
     while True:
         started = time.monotonic()
         if mon:

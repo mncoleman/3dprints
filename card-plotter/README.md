@@ -70,12 +70,13 @@ What it does:
 - Every 5 minutes during a print, takes a camera frame and asks Claude Haiku whether it looks like spaghetti, a detached part, a blob on the nozzle or a layer shift. If Haiku suspects a problem, Claude Sonnet looks at a fresh frame, and you are only alerted if Sonnet agrees.
 - Every 30 minutes, and whenever the printer reports an error, a pause or a stall, Sonnet double-checks.
 - Pen-plotter card jobs (names starting with `card`) get no camera checks, because they are drawings, not plastic.
+- With `TELEGRAM_POLL=1` it also listens to the bot: `/snap` sends a camera photo with the printer state, `/check` sends one checked by Sonnet, `/status` and `/help` reply as text. Every problem alert is a photo with **Real problem** and **False alarm** buttons; reply to the photo with a note to say why. It writes what it learns from your answers to a short notes file and uses it in later checks.
 
 Setup:
 
 1. The printer needs **LAN Only Mode** and **Developer Mode** on, as above. The camera uses the same LAN access code.
 2. Run `claude setup-token` once and put the long-lived token in `CLAUDE_CODE_OAUTH_TOKEN` in `card-plotter.env`.
-3. Create a Telegram bot with @BotFather, then set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. The monitor only sends messages and never reads the bot's updates.
+3. Create a Telegram bot with @BotFather, then set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. By default the monitor only sends messages. To use the buttons and commands set `TELEGRAM_POLL=1`; only one process may poll a bot, so use a bot nothing else listens to.
 4. Test the pieces: `python -m cardbridge snap frame.jpg`, then `python -m cardbridge check-frame frame.jpg`.
 5. Start it with `python -m cardbridge watch`, or set `MONITOR=1` so `run` does it too.
 

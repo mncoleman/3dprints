@@ -14,7 +14,7 @@ PROMPT = (
     "Read the image file {name}. It is a frame from the camera of a Bambu Lab A1 3D printer that is printing "
     "right now. Judge whether the print is failing. Look for: spaghetti or tangled filament, the part knocked "
     "loose or detached from the build plate, a blob of filament stuck to the nozzle, a layer shift, or nothing "
-    "being printed at all. {extra}"
+    "being printed at all. {extra}{notes}"
     "Answer with ONLY one line of JSON and nothing else: "
     '{{"status":"ok|problem|unclear","reason":"<= 20 words"}}. '
     "Use unclear if the image is too dark or blocked, or you cannot tell."
@@ -64,14 +64,33 @@ def parse_answer(text):
     return Verdict("unclear", "could not read the model's answer", text)
 
 
-def check(image_path, model, extra=""):
-    image_path = os.path.abspath(image_path)
-    folder, name = os.path.split(image_path)
-    prompt = PROMPT.format(name=name, extra=(extra.strip() + " ") if extra and extra.strip() else "")
+LABELS = {"real": "real problem", "false": "false alarm"}
+
+
+def notes_block(lessons="", examples=()):
+    """Owner notes (lessons.md) and past labeled alerts, as prompt text. Examples use absolute image paths."""
+    out = ""
+    if lessons and lessons.strip():
+        out += ("Notes from the owner about this printer (learned from past alerts):\n"
+                + lessons.strip()[:2000] + "\n")
+    ex = []
+    for e in list(examples or [])[:3]:
+        why = str(e.get("reason") or "").strip()
+        note = str(e.get("note") or "").strip()
+        detail = why + (f"; owner note: {note}" if note else "")
+        ex.append(f"Past alert that the owner marked {LABELS.get(e.get('label'), e.get('label'))}: "
+                  f"{e.get('path')} ({detail})")
+    if ex:
+        out += "You may Read these past frames to compare:\n" + "\n".join(ex) + "\n"
+    return out
+
+
+def _run(prompt, model, cwd):
+    """Run `claude -p` with the Read tool; returns stdout. Raises VisionError when it cannot run."""
     cmd = [os.environ.get("CLAUDE_BIN") or "claude", "-p", prompt, "--model", model,
            "--allowedTools", "Read", "--output-format", "json"]
     try:
-        proc = subprocess.run(cmd, cwd=folder, capture_output=True, text=True, encoding="utf-8",
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
                               errors="replace", timeout=TIMEOUT_S, env=_child_env())
     except FileNotFoundError as e:
         raise VisionError(f"claude binary not found ({cmd[0]}); set CLAUDE_BIN") from e
@@ -80,11 +99,35 @@ def check(image_path, model, extra=""):
     out = proc.stdout or ""
     if proc.returncode != 0:
         raise VisionError(f"claude exited {proc.returncode}: {(proc.stderr or out).strip()[:200]}")
+    return out
+
+
+def _outer(out):
     try:
         outer = json.loads(out)
     except ValueError:
-        return Verdict("unclear", "claude did not return JSON", out)
-    if not isinstance(outer, dict):
+        return None
+    return outer if isinstance(outer, dict) else None
+
+
+def ask(prompt, model, cwd):
+    """Free-text answer from claude -p (same runner and env as check). Raises VisionError on any failure."""
+    outer = _outer(_run(prompt, model, cwd))
+    if outer is None:
+        raise VisionError("claude did not return JSON")
+    if outer.get("is_error"):
+        raise VisionError(f"claude reported an error: {str(outer.get('result'))[:200]}")
+    return str(outer.get("result", ""))
+
+
+def check(image_path, model, extra="", lessons="", examples=()):
+    image_path = os.path.abspath(image_path)
+    folder, name = os.path.split(image_path)
+    prompt = PROMPT.format(name=name, extra=(extra.strip() + " ") if extra and extra.strip() else "",
+                           notes=notes_block(lessons, examples))
+    out = _run(prompt, model, folder)
+    outer = _outer(out)
+    if outer is None:
         return Verdict("unclear", "claude did not return JSON", out)
     if outer.get("is_error"):
         raise VisionError(f"claude reported an error: {str(outer.get('result'))[:200]}")
