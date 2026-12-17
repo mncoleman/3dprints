@@ -187,7 +187,7 @@ class Monitor:
         self._next_strong = now + self.cfg.strong_every_min * 60
         self._unclear, self._last_alert = 0, None
         if announce and self.cfg.notify_start:
-            self._event(f"Print started: {self._name}", photo=not self._skip)
+            self._event(f"Print started\n{self._name}", photo=not self._skip)
 
     def _transition(self, prev, gs, st, now):
         """Returns True when a pause message (which already names the reason) was queued."""
@@ -198,13 +198,13 @@ class Monitor:
         if prev in IDLEISH and gs in ("PREPARE", "RUNNING"):
             self._begin(st, now, announce=True)
         elif gs == "FINISH" and prev in ACTIVE:
-            self._event(f"Print finished: {self._name}")
+            self._event(f"Print finished\n{self._name}")
         elif gs == "FAILED" and prev != "FAILED":
             why = self._reason(st)
-            self._event(f"Print failed: {self._name}" + (f" ({why})" if why else ""))
+            self._event(f"Print failed\n{self._name}" + (f"\n{why}" if why else ""))
         elif gs == "PAUSE" and prev != "PAUSE":
             why = self._reason(st)
-            self._event(f"Print paused: {self._name}" + (f" ({why})" if why else ""))
+            self._event(f"Print paused\n{self._name}" + (f"\n{why}" if why else ""))
             self._strong("the printer paused", st)
             return True
         if gs == "RUNNING" and prev in ("PAUSE", "PREPARE"):
@@ -221,7 +221,7 @@ class Monitor:
 
     def _ok(self):
         if self._fail_told:
-            self._say("vision checks recovered")
+            self._say("Camera checks working again")
         self._fails, self._fail_told = 0, False
 
     def _fail(self, e):
@@ -229,7 +229,7 @@ class Monitor:
         self.log(f"vision check failed ({self._fails}): {type(e).__name__}: {e}")
         if self._fails >= self.cfg.fail_threshold and not self._fail_told:
             self._fail_told = True
-            self._say(f"vision checks failing: {e}")
+            self._say(f"Camera checks failing\n{e}")
 
     def _vision_job(self, kind, gen, why, extra):
         try:
@@ -268,7 +268,7 @@ class Monitor:
                 jpeg = f.read()
         except OSError:
             jpeg = None
-        self._say(f"Possible print problem ({self._name}): {v.reason}", jpeg)
+        self._say(f"Possible print problem\n{self._name}: {v.reason}", jpeg)
 
     # ---------- main entry ----------
     def tick(self):
@@ -294,7 +294,7 @@ class Monitor:
         if active:
             new = codes - self._hms_seen
             if new and not paused_now:
-                self._event(f"Printer reported a problem on {self._name}: HMS {fmt_hms(new)}")
+                self._event(f"Printer reported a problem\n{self._name}\nHMS {fmt_hms(new)}")
                 self._strong("new HMS code", st)
         self._hms_seen = codes
 
@@ -310,7 +310,7 @@ class Monitor:
             self._progress_key, self._progress_at, self._stall_alerted = key, now, False
         elif not self._stall_alerted and now - self._progress_at >= self.cfg.stall_min * 60:
             self._stall_alerted = True
-            self._event(f"Print may be stalled: {self._name} has not advanced for {self.cfg.stall_min:g} minutes")
+            self._event(f"Print may be stalled\n{self._name} has not advanced for {self.cfg.stall_min:g} minutes")
             self._strong("progress stalled", st)
 
         if self._skip:

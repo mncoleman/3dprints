@@ -85,13 +85,13 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(r.sent, [])
         r = self.rig(notify_start=True)
         self.start(r)
-        self.assertEqual(r.texts(), ["Print started: benchy"])
+        self.assertEqual(r.texts(), ["Print started\nbenchy"])
 
     def test_finish_has_photo(self):
         r = self.rig()
         self.start(r)
         r.at(1, gcode_state="FINISH")
-        self.assertEqual(r.sent, [("photo", "Print finished: benchy")])
+        self.assertEqual(r.sent, [("photo", "Print finished\nbenchy")])
         self.assertTrue(os.path.exists(os.path.join(r.dir, "latest.jpg")))
 
     def test_finish_text_only_when_camera_down(self):
@@ -99,13 +99,13 @@ class MonitorTest(unittest.TestCase):
         self.start(r)
         r.snap_err = OSError("no camera")
         r.at(1, gcode_state="FINISH")
-        self.assertEqual(r.sent, [("text", "Print finished: benchy")])
+        self.assertEqual(r.sent, [("text", "Print finished\nbenchy")])
 
     def test_failed_with_print_error(self):
         r = self.rig()
         self.start(r)
         r.at(1, gcode_state="FAILED", print_error=0x0300400C)
-        self.assertEqual(r.sent, [("photo", "Print failed: benchy (printer error 0300_400C)")])
+        self.assertEqual(r.sent, [("photo", "Print failed\nbenchy\nprinter error 0300_400C")])
 
     def test_paused_with_reason_and_strong_check(self):
         r = self.rig()
@@ -113,14 +113,14 @@ class MonitorTest(unittest.TestCase):
         r.at(1, gcode_state="PAUSE", print_error=0x07008011,
              hms=[{"attr": 0x07008000, "code": 0x00020001}])
         self.assertEqual(len(r.sent), 1)
-        self.assertIn("paused: benchy (printer error 0700_8011; HMS 0700_8000_0002_0001)", r.texts()[0])
+        self.assertIn("Print paused\nbenchy\nprinter error 0700_8011; HMS 0700_8000_0002_0001", r.texts()[0])
         self.assertEqual(r.models(), ["sonnet"])
 
     def test_pause_without_reason(self):
         r = self.rig()
         self.start(r)
         r.at(1, gcode_state="PAUSE")
-        self.assertEqual(r.texts(), ["Print paused: benchy"])
+        self.assertEqual(r.texts(), ["Print paused\nbenchy"])
 
     def test_resume_is_silent_and_new_print_starts(self):
         r = self.rig(notify_start=True)
@@ -131,7 +131,7 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(len(r.sent), n)
         r.at(3, gcode_state="FINISH")
         r.at(4, gcode_state="PREPARE", subtask_name="second")
-        self.assertEqual(r.texts()[-1], "Print started: second")
+        self.assertEqual(r.texts()[-1], "Print started\nsecond")
 
     def test_print_already_running_at_startup_is_silent(self):
         r = self.rig(notify_start=True)
@@ -222,7 +222,7 @@ class MonitorTest(unittest.TestCase):
         r.at(5.2, layer_num=2)
         self.assertEqual(r.models(), ["haiku", "sonnet"])
         self.assertEqual(r.frames, 2)         # a fresh frame for the second opinion
-        self.assertEqual(r.sent, [("photo", "Possible print problem (benchy): spaghetti")])
+        self.assertEqual(r.sent, [("photo", "Possible print problem\nbenchy: spaghetti")])
 
     def test_no_alert_when_strong_says_ok(self):
         r = self.rig()
@@ -326,15 +326,15 @@ class MonitorTest(unittest.TestCase):
         r.vision_err = RuntimeError("not logged in")
         for i, m in enumerate((5.2, 10.4, 15.6, 20.8)):
             r.at(m, layer_num=i + 2)
-        failing = [t for t in r.texts() if t.startswith("vision checks failing")]
-        self.assertEqual(failing, ["vision checks failing: not logged in"])  # one message, after the 3rd failure
+        failing = [t for t in r.texts() if t.startswith("Camera checks failing")]
+        self.assertEqual(failing, ["Camera checks failing\nnot logged in"])  # one message, after the 3rd failure
         r.vision_err = None
         r.at(26, layer_num=9)
-        self.assertEqual(r.texts()[-1], "vision checks recovered")
+        self.assertEqual(r.texts()[-1], "Camera checks working again")
         r.vision_err = RuntimeError("again")
         for i, m in enumerate((31.2, 36.4, 41.6)):
             r.at(m, layer_num=10 + i)
-        self.assertEqual(len([t for t in r.texts() if t.startswith("vision checks failing")]), 2)
+        self.assertEqual(len([t for t in r.texts() if t.startswith("Camera checks failing")]), 2)
 
     def test_two_failures_are_not_reported(self):
         r = self.rig()
@@ -352,7 +352,7 @@ class MonitorTest(unittest.TestCase):
         r.snap_err = OSError("camera refused")
         for i, m in enumerate((5.2, 10.4, 15.6)):
             r.at(m, layer_num=i + 2)
-        self.assertIn("vision checks failing: camera refused", r.texts())
+        self.assertIn("Camera checks failing\ncamera refused", r.texts())
 
     def test_get_state_error_does_not_raise(self):
         r = self.rig()

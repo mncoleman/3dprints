@@ -12,6 +12,13 @@ import uuid
 API = "https://api.telegram.org"
 
 
+def fmt(text):
+    """Plain text in, Telegram HTML out: the first line becomes a bold title, everything is escaped."""
+    head, _, rest = str(text).partition("\n")
+    out = f"<b>{html.escape(head)}</b>"
+    return out + ("\n" + html.escape(rest) if rest else "")
+
+
 class Telegram:
     def __init__(self, token=None, chat_id=None, opener=None, log=print):
         self.token, self.chat_id = token or "", chat_id or ""
@@ -48,7 +55,7 @@ class Telegram:
     def send(self, text):
         if not self._configured():
             return False
-        body = json.dumps({"chat_id": self.chat_id, "text": html.escape(str(text))[:4000],
+        body = json.dumps({"chat_id": self.chat_id, "text": fmt(text)[:4000],
                            "parse_mode": "HTML"}).encode()
         return self._post("sendMessage", body, "application/json")
 
@@ -57,7 +64,7 @@ class Telegram:
             return False
         b = uuid.uuid4().hex
         parts = []
-        for k, v in (("chat_id", self.chat_id), ("caption", html.escape(str(caption))[:1000]),
+        for k, v in (("chat_id", self.chat_id), ("caption", fmt(caption)[:1000]),
                      ("parse_mode", "HTML")):
             parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
         parts.append(f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="frame.jpg"\r\n'

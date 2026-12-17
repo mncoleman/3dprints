@@ -29,11 +29,11 @@ class NotifyTest(unittest.TestCase):
     def test_send_escapes_html(self):
         o = Opener()
         t = Telegram("TOK", "42", opener=o, log=lambda m: None)
-        self.assertTrue(t.send("a <b> & c"))
+        self.assertTrue(t.send("Title <x>\na <b> & c"))
         r = o.reqs[0]
         self.assertTrue(r.full_url.endswith("/botTOK/sendMessage"))
         body = json.loads(r.data)
-        self.assertEqual(body["text"], "a &lt;b&gt; &amp; c")
+        self.assertEqual(body["text"], "<b>Title &lt;x&gt;</b>\na &lt;b&gt; &amp; c")
         self.assertEqual((body["chat_id"], body["parse_mode"]), ("42", "HTML"))
 
     def test_send_photo_multipart(self):
