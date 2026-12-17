@@ -4,6 +4,11 @@
   python -m cardbridge validate F.gcode  run the safety checks on a file
   python -m cardbridge send F.gcode --yes   validate, upload and start (manual)
   python -m cardbridge run               poll the job server forever (the service)
+  python -m cardbridge watch             print monitor only (camera + Telegram alerts), no job server
+  python -m cardbridge snap [out.jpg]    save one camera frame
+  python -m cardbridge check-frame [img] ask the fast vision model about an image and print the verdict
+
+MONITOR=1 turns the print monitor on inside `run` too (see MONITOR.md).
 
 Config comes from the environment (see card-plotter.env.example).
 """
@@ -15,7 +20,9 @@ import sys
 import time
 import urllib.parse
 
+from . import camera, notify, vision
 from .calibrate import Runner
+from .monitor import Monitor, MonitorConfig
 from .printer import Printer
 from .validate import Limits, validate
 
@@ -65,6 +72,34 @@ def connect(log=print):
         sys.exit(p.error or "could not connect to the printer")
     time.sleep(2)  # let the pushall report arrive
     return p
+
+
+def build_monitor(printer):
+    """The print monitor, sharing the bridge's existing printer connection (read-only: it only reads printer.state)."""
+    ip, code = env("PRINTER_IP"), env("PRINTER_ACCESS_CODE")
+    return Monitor(lambda: printer.state if printer.connected else {},
+                   lambda: camera.snapshot(ip, code),
+                   lambda path, model, extra="": vision.check(path, model, extra),
+                   notify.Telegram.from_env(), cfg=MonitorConfig.from_env())
+
+
+def default_frame_path():
+    return os.path.join(MonitorConfig.from_env().monitor_dir, "latest.jpg")
+
+
+def watch():
+    printer = connect()
+    mon = build_monitor(printer)
+    print("watching the printer (Ctrl-C to stop)", flush=True)
+    try:
+        while True:
+            mon.tick()
+            time.sleep(3)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        mon.wait()
+        printer.disconnect()
 
 
 def summary(state):
@@ -133,8 +168,11 @@ def run():
     busy = lambda: printer.state.get("gcode_state") in ("RUNNING", "PREPARE", "PAUSE", "SLICING")
     cal = Runner(limits, printer.gcode_line, busy, home_wait=float(os.environ.get("HOME_WAIT_S", 0)))
     last_sent = None   # the calibration report the server last received
+    mon = build_monitor(printer) if os.environ.get("MONITOR") == "1" else None
     while True:
         started = time.monotonic()
+        if mon:
+            mon.tick()  # cheap; camera, claude and Telegram work happens on its own thread
         seen_before = cal.cal.seen() if cal.cal else 0
         status = summary(printer.state)
         status["connected"] = printer.connected
@@ -211,6 +249,9 @@ def main():
     v = sub.add_parser("validate"); v.add_argument("file")
     s = sub.add_parser("send"); s.add_argument("file"); s.add_argument("--yes", action="store_true")
     sub.add_parser("run")
+    sub.add_parser("watch")
+    sn = sub.add_parser("snap"); sn.add_argument("out", nargs="?")
+    cf = sub.add_parser("check-frame"); cf.add_argument("image", nargs="?")
     a = ap.parse_args()
     if a.cmd == "status":
         p = connect()
@@ -231,6 +272,27 @@ def main():
         p.disconnect()
     elif a.cmd == "run":
         run()
+    elif a.cmd == "watch":
+        watch()
+    elif a.cmd == "snap":
+        out = a.out or default_frame_path()
+        try:
+            jpeg = camera.snapshot(env("PRINTER_IP"), env("PRINTER_ACCESS_CODE"))
+        except camera.CameraError as e:
+            sys.exit(str(e))
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        with open(out, "wb") as f:
+            f.write(jpeg)
+        print(f"saved {len(jpeg)} bytes to {out}")
+    elif a.cmd == "check-frame":
+        img = a.image or default_frame_path()
+        if not os.path.exists(img):
+            sys.exit(f"no image at {img}; run `snap` first")
+        try:
+            v = vision.check(img, vision.fast_model())
+        except vision.VisionError as e:
+            sys.exit(str(e))
+        print(json.dumps({"status": v.status, "reason": v.reason}))
 
 
 if __name__ == "__main__":

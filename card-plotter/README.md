@@ -60,6 +60,27 @@ The bridge talks to the A1 directly over your local network (MQTT + FTPS, the sa
 
 Tests: `python3 -m unittest discover -s tests` from `bridge/`.
 
+### Print monitor (optional, for any Bambu A1 print)
+
+The bridge can also watch your normal plastic prints and message you on Telegram. It only reads from the printer and never sends it a command. It works without the card plotter: `python -m cardbridge watch` connects and runs just the monitor.
+
+What it does:
+
+- Messages (with a camera photo) when a print finishes, fails or pauses, and about new printer error codes.
+- Every 5 minutes during a print, takes a camera frame and asks Claude Haiku whether it looks like spaghetti, a detached part, a blob on the nozzle or a layer shift. If Haiku suspects a problem, Claude Sonnet looks at a fresh frame, and you are only alerted if Sonnet agrees.
+- Every 30 minutes, and whenever the printer reports an error, a pause or a stall, Sonnet double-checks.
+- Pen-plotter card jobs (names starting with `card`) get no camera checks, because they are drawings, not plastic.
+
+Setup:
+
+1. The printer needs **LAN Only Mode** and **Developer Mode** on, as above. The camera uses the same LAN access code.
+2. Run `claude setup-token` once and put the long-lived token in `CLAUDE_CODE_OAUTH_TOKEN` in `card-plotter.env`.
+3. Create a Telegram bot with @BotFather, then set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. The monitor only sends messages and never reads the bot's updates.
+4. Test the pieces: `python -m cardbridge snap frame.jpg`, then `python -m cardbridge check-frame frame.jpg`.
+5. Start it with `python -m cardbridge watch`, or set `MONITOR=1` so `run` does it too.
+
+Cost: the checks use your Claude subscription, about 12 fast checks an hour while something is printing, plus 2 Sonnet checks an hour and any follow-ups. Nothing runs while the printer is idle. Behaviour and all settings are in [`bridge/MONITOR.md`](bridge/MONITOR.md).
+
 ### Maximum: your own server, phone UI and live calibration
 
 This is the full version: a web app where you write cards on your phone and press Send. Jobs go into a queue on your server. The bridge, running as a service on the Pi, polls the server, checks each job, sends it to the printer and reports progress. You can pause or cancel from the phone. Calibration is live: the bridge moves the head while you jog the pen onto the card corners from the phone, and the pen height is saved, so prints no longer pause.
