@@ -6,7 +6,7 @@ Write on 3x5 index cards with a pen on a Bambu Lab A1. Type a card in the browse
 
 ## What you need
 
-- A Bambu Lab A1 (256 x 256 mm bed, textured or smooth PEI plate).
+- A **Bambu Lab A1** (the full-size A1, not the A1 mini; 256 x 256 mm print area) with the **Bambu Lab Textured PEI Plate**: the 257 mm square steel plate with a front lip and a rear handle tab. The card holder's arms are sized to hook over that plate's edges, and every print file is sliced for the A1 with a 0.4 mm nozzle on that plate. Other plates with the same outline should fit but have not been tried.
 - The **Cap** from the [A1 Plotter Module](https://makerworld.com/en/models/2433877) on MakerWorld (by its original creator; download it there). It clips onto the print head. Everything else is in this repository.
 - The pen holder in [`pen-holder/`](pen-holder/): tube, spring carrier, coupler, a collet for your pen size and the nut.
 - The card holder and its four spring arms in [`holder/`](holder/), plus 16 magnets (6 x 2 mm).

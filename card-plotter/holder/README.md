@@ -1,5 +1,7 @@
 # Card holder
 
+**Built for the Bambu Lab A1 (not the A1 mini) with the Bambu Lab Textured PEI Plate** (257 mm square, 10 mm front lip, rear handle tab at X94 to X165). The arms and clips are sized to that plate's edges. Print files are sliced for the A1, 0.4 mm nozzle, Textured PEI Plate.
+
 A magnetic holder for one 3x5 index card, held in the middle of the A1's bed by L-shaped fence clips that hook over the edges of the build plate. No measuring: a small spring at the tip of each clip takes up about +/- 1 mm of plate size.
 
 ![Layout](preview_layout.png)

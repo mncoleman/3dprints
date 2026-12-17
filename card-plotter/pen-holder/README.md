@@ -26,7 +26,7 @@ The 11.5 mm coupler (`S_Sq_Coupler_B11.8`) takes every collet. The smaller bores
 
 ## Print
 
-Ready-sliced for the A1 with a 0.4 mm nozzle and textured PEI plate, in `print/`:
+Ready-sliced for the Bambu Lab A1 with a 0.4 mm nozzle and the Bambu Lab Textured PEI Plate, in `print/`. The pen holder mounts on the A1's print head (through the Cap), so it is for the full-size A1 only:
 
 | File | Parts | Material | Time |
 |---|---|---|---|
